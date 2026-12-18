@@ -1,55 +1,40 @@
 ﻿@inherits LayoutComponentBase
 
-<div class="d-flex flex-column min-vh-100">
+<div class="marco">
 
-    <!-- Navegación principal -->
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <!-- Identidad de la app / Logo -->
-                <a class="navbar-brand fw-bold" href="/">
-                    Taller
-                </a>
+    @* ===== Barra superior ===== *@
+    <header class="barra">
+        <div class="container barra__contenido">
 
-                <!-- Botón para dispositivos móviles -->
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#navbarContent"
-                        aria-controls="navbarContent"
-                        aria-expanded="false"
-                        aria-label="Mostrar navegación">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+            <a class="marca" href="" aria-label="Taller, ir al inicio">
+                <svg class="marca__sello" viewBox="0 0 32 32" aria-hidden="true">
+                    <path class="marca__carros" d="M8 0h16L8 32a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z" />
+                    <path class="marca__motos" d="M24 0a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H8Z" />
+                </svg>
+                <span class="marca__nombre">Taller</span>
+            </a>
 
-                <!-- Enlaces de navegación -->
-                <div class="collapse navbar-collapse" id="navbarContent">
-                    <div class="navbar-nav ms-auto">
-                        <NavLink href=""
-                                Match="NavLinkMatch.All"
-                                class="nav-link"
-                                activeClass="active">
-                            Inicio
-                        </NavLink>
-                    </div>
-                </div>
-            </div>
-        </nav>
+            @* Tres destinos caben en cualquier pantalla: no hace falta menú hamburguesa *@
+            <nav class="principal" aria-label="Navegación principal">
+                <NavLink class="enlace" href="" Match="NavLinkMatch.All">Inicio</NavLink>
+                <NavLink class="enlace enlace--carros" href="carros">Carros</NavLink>
+                <NavLink class="enlace enlace--motos" href="motorbike/home">Motos</NavLink>
+            </nav>
+        </div>
     </header>
 
-    <!-- Contenido de cada página -->
-    <main class="flex-grow-1 py-4">
+    @* ===== Contenido de cada página ===== *@
+    <main class="contenido">
         <div class="container">
             @Body
         </div>
     </main>
 
-    <!-- Pie de página -->
-    <footer class="bg-dark text-white py-3 mt-auto">
-        <div class="container text-center">
-            <small class="text-white-50">
-                Taller &copy; 2026
-            </small>
+    @* ===== Pie de página ===== *@
+    <footer class="pie">
+        <div class="container pie__contenido">
+            <span>Taller &copy; @DateTime.Today.Year</span>
+            <span>Aplicación de uso interno</span>
         </div>
     </footer>
-</div> 
+</div>
