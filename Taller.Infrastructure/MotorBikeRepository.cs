@@ -37,7 +37,7 @@ public class MotorBikeRepository : IMotorBike
         return await conexion.QueryAsync<MotorBike>(sql);
     }
 
-    public async Task<MotorBike?> GetByIdAsync(int id)
+    public async Task<MotorBike?> GetForId(int id)
     {
         using var conexion = new SqliteConnection(_connectionString);
         const string sql = "SELECT Id, Placa, Marca, Modelo, Servicio, Estado FROM MotorBikes WHERE Id = @Id";
@@ -55,7 +55,7 @@ public class MotorBikeRepository : IMotorBike
         return await conexion.ExecuteScalarAsync<int>(sql, motorBike);
     }
 
-    public async Task<int> UpdateAsync(MotorBike motorBike)
+    public async Task<bool> UpdateAsync(MotorBike motorBike)
     {
         using var conexion = new SqliteConnection(_connectionString);
         const string sql = """
@@ -67,7 +67,8 @@ public class MotorBikeRepository : IMotorBike
                 Estado = @Estado
             WHERE Id = @Id;
             """;
-        return await conexion.ExecuteAsync(sql, motorBike);
+        var filas = await conexion.ExecuteAsync(sql, motorBike);
+        return filas > 0;
     }
 
     public async Task<bool> DeleteAsync(int id)
@@ -76,25 +77,5 @@ public class MotorBikeRepository : IMotorBike
         const string sql = "DELETE FROM MotorBikes WHERE Id = @Id;";
         var filas = await conexion.ExecuteAsync(sql, new { Id = id });
         return filas > 0;
-    }
-
-    public Task<IEnumerable<MotorBike>> ObtenerTodosAsync()
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<MotorBike?> GetForId(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<int> CreateAsync(MotorBike motorbike)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<bool> UpdateAsync(MotorBike motorBike)
-    {
-        throw new NotImplementedException();
     }
 }

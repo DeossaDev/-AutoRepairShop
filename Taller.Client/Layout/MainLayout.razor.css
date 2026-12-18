@@ -1,0 +1,176 @@
+/* ==========================================================================
+   MainLayout.razor.css  ·  Marco de la aplicación
+   Mismo lenguaje que Home: tinta oscura, azul para Carros, naranja para Motos,
+   Barlow Condensed para la marca.
+   ========================================================================== */
+
+.marco {
+    --salida: cubic-bezier(0.23, 1, 0.32, 1);
+    --tinta: oklch(0.22 0.025 255);
+    --carros: oklch(0.65 0.15 250);
+    --motos: oklch(0.76 0.165 62);
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: oklch(0.975 0.004 255);
+}
+
+/* ---------- Barra superior ---------- */
+
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--tinta);
+    color: #fff;
+}
+
+.barra__contenido {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 4rem;
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.marca__sello {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.marca__carros {
+    fill: var(--carros);
+}
+
+.marca__motos {
+    fill: var(--motos);
+}
+
+.marca__nombre {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+/* ---------- Navegación ---------- */
+
+.principal {
+    display: flex;
+    align-items: stretch;
+    gap: 0.25rem;
+}
+
+/* NavLink es un componente hijo: su <a> necesita ::deep */
+.principal ::deep .enlace {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.875rem;
+    color: oklch(0.8 0.015 255);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease, background-color 160ms ease;
+}
+
+/* Indicador de la sección actual, con el color de su módulo */
+.principal ::deep .enlace::after {
+    content: "";
+    position: absolute;
+    right: 0.875rem;
+    bottom: 0;
+    left: 0.875rem;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: #fff;
+    transform: scaleX(0);
+    transition: transform 220ms var(--salida);
+}
+
+.principal ::deep .enlace--carros::after {
+    background: var(--carros);
+}
+
+.principal ::deep .enlace--motos::after {
+    background: var(--motos);
+}
+
+.principal ::deep .enlace.active {
+    color: #fff;
+}
+
+.principal ::deep .enlace.active::after {
+    transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .principal ::deep .enlace:hover {
+        color: #fff;
+        background: oklch(1 0 0 / 0.06);
+    }
+}
+
+.principal ::deep .enlace:active {
+    background: oklch(1 0 0 / 0.12);
+}
+
+.marca:focus-visible,
+.principal ::deep .enlace:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+
+/* ---------- Contenido y pie ---------- */
+
+.contenido {
+    flex: 1;
+    padding-block: 1.75rem;
+}
+
+.pie {
+    border-top: 1px solid oklch(0.91 0.008 255);
+    color: oklch(0.45 0.02 255);
+    font-size: 0.8125rem;
+}
+
+.pie__contenido {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-block: 0.875rem;
+}
+
+@media (max-width: 575.98px) {
+    .principal ::deep .enlace {
+        padding: 0 0.625rem;
+    }
+
+    .principal ::deep .enlace::after {
+        right: 0.625rem;
+        left: 0.625rem;
+    }
+
+    .contenido {
+        padding-block: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .principal ::deep .enlace::after {
+        transition: none;
+    }
+}

@@ -3,7 +3,7 @@ namespace Taller.Application.Interfaces;
 
 public interface IMotorBike
 {
-    Task<IEnumerable<MotorBike>> ObtenerTodosAsync();
+    Task<IEnumerable<MotorBike>> GetAllAsync();
     Task<MotorBike?> GetForId(int id);
     Task<int> CreateAsync(MotorBike motorbike);
     //Tipo de de datos -- Nombre de variable para acceder a sus metodos
