@@ -1,0 +1,414 @@
+/* ==========================================================================
+   MotorBikeHome.razor.css  ·  Estilos con alcance (solo afectan a esta página)
+   Mismo lenguaje visual que Home: campo naranja de Motos, tinta oscura,
+   Barlow Condensed para títulos, esquinas de 16px.
+   ========================================================================== */
+
+.motos {
+    --salida: cubic-bezier(0.23, 1, 0.32, 1);
+    --tinta: oklch(0.22 0.025 255);
+    --tinta-suave: oklch(0.42 0.02 255);
+    --linea: oklch(0.9 0.008 255);
+
+    /* Campo de Motos (idéntico al del Home) */
+    --campo: oklch(0.76 0.165 62);
+    --campo-tinta: oklch(0.2 0.03 55);
+    --campo-suave: oklch(0.27 0.05 55);
+    --campo-pale: oklch(0.96 0.035 70);
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ---------- Volver ---------- */
+
+.motos__volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    align-self: flex-start;
+    min-height: 2.5rem;
+    padding-right: 0.5rem;
+    color: var(--tinta-suave);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.motos__volver svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 200ms var(--salida);
+}
+
+.motos__volver:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+}
+
+/* ---------- Cabecera: campo naranja con título y acción principal ---------- */
+
+.motos__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: 1rem;
+    background: var(--campo);
+    color: var(--campo-tinta);
+    animation: entra 480ms var(--salida) both;
+}
+
+.motos__titulo {
+    margin: 0;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.motos__resumen {
+    margin: 0.5rem 0 0;
+    font-size: 1.0625rem;
+    color: var(--campo-suave);
+}
+
+/* ---------- Botones ---------- */
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 1.5px solid transparent;
+    border-radius: 0.625rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 160ms var(--salida), background-color 160ms ease,
+                border-color 160ms ease, color 160ms ease;
+}
+
+.boton svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.boton:active {
+    transform: scale(0.97);
+}
+
+.boton:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+}
+
+/* Nueva moto: tinta oscura sobre el campo naranja */
+.boton--principal {
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    background: var(--campo-tinta);
+    color: oklch(0.97 0.02 70);
+    font-size: 1rem;
+}
+
+/* Editar: contorno neutro */
+.boton--editar {
+    background: transparent;
+    border-color: var(--linea);
+    color: var(--tinta);
+}
+
+/* Eliminar: rojo discreto, solo se "enciende" al acercarse */
+.boton--eliminar {
+    background: transparent;
+    color: oklch(0.45 0.17 25);
+}
+
+/* ---------- Listado ---------- */
+
+.listado {
+    overflow: hidden;
+    border: 1px solid var(--linea);
+    border-radius: 1rem;
+    background: #fff;
+    animation: entra 480ms var(--salida) 70ms both;
+}
+
+.tabla {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    color: var(--tinta);
+    font-size: 0.9375rem;
+}
+
+.tabla th {
+    padding: 0.875rem 1.25rem;
+    background: var(--campo-pale);
+    border-bottom: 1px solid var(--linea);
+    color: var(--campo-suave);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabla td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--linea);
+    vertical-align: middle;
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Marca y modelo en una sola línea; el servicio es el que puede cortarse */
+.tabla td:nth-child(2),
+.tabla td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.tabla tbody tr {
+    transition: background-color 140ms ease;
+}
+
+.tabla th.tabla__acciones-col {
+    text-align: right;
+}
+
+.tabla td.tabla__acciones {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabla__acciones .boton + .boton {
+    margin-left: 0.5rem;
+}
+
+/* ---------- Placa: chip amarillo como las placas de moto ---------- */
+
+.placa {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    border: 1.5px solid var(--campo-tinta);
+    border-radius: 0.375rem;
+    background: oklch(0.9 0.15 95);
+    color: var(--campo-tinta);
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* ---------- Estado: punto + texto (no depende solo del color) ---------- */
+
+.estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3125rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.estado::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.estado--espera {
+    background: oklch(0.94 0.01 255);
+    color: oklch(0.38 0.02 255);
+}
+
+.estado--proceso {
+    background: oklch(0.94 0.04 250);
+    color: oklch(0.36 0.12 250);
+}
+
+.estado--listo {
+    background: oklch(0.94 0.06 150);
+    color: oklch(0.34 0.09 150);
+}
+
+.estado--entregada {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--linea);
+    color: var(--tinta-suave);
+}
+
+/* ---------- Hover: solo con puntero real ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+    .motos__volver:hover {
+        color: var(--tinta);
+    }
+
+    .motos__volver:hover svg {
+        transform: translateX(-3px);
+    }
+
+    .tabla tbody tr:hover {
+        background: oklch(0.985 0.012 70);
+    }
+
+    .boton--principal:hover {
+        background: oklch(0.3 0.03 55);
+    }
+
+    .boton--editar:hover {
+        border-color: var(--tinta);
+    }
+
+    .boton--eliminar:hover {
+        background: oklch(0.95 0.035 25);
+    }
+}
+
+/* ---------- Animación de entrada (una sola vez) ---------- */
+
+@keyframes entra {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+/* ---------- Pantallas pequeñas: cada fila se vuelve una tarjeta ---------- */
+
+@media (max-width: 767.98px) {
+    .listado {
+        border: 0;
+        background: transparent;
+        overflow: visible;
+    }
+
+    .tabla,
+    .tabla tbody,
+    .tabla tr,
+    .tabla td {
+        display: block;
+    }
+
+    .tabla thead {
+        /* Se oculta a la vista pero sigue disponible para lectores de pantalla */
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .tabla tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .tabla tbody tr {
+        overflow: hidden;
+        border: 1px solid var(--linea);
+        border-radius: 1rem;
+        background: #fff;
+    }
+
+    .tabla td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .tabla td[data-label]::before {
+        content: attr(data-label);
+        color: var(--tinta-suave);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .tabla tbody tr:last-child td {
+        border-bottom: 1px solid var(--linea);
+    }
+
+    .tabla td.tabla__acciones {
+        border-bottom: 0;
+        background: var(--campo-pale);
+    }
+
+    .tabla td.tabla__acciones {
+        gap: 0.5rem;
+    }
+
+    .tabla__acciones .boton {
+        flex: 1;
+        min-height: 2.75rem;
+    }
+
+    .tabla__acciones .boton + .boton {
+        margin-left: 0;
+    }
+
+    .motos__cabecera .boton--principal {
+        width: 100%;
+    }
+}
+
+/* ---------- Táctil: objetivos de 44px ---------- */
+
+@media (pointer: coarse) {
+    .boton {
+        min-height: 2.75rem;
+    }
+}
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .motos__cabecera,
+    .listado {
+        animation: none;
+    }
+
+    .boton,
+    .motos__volver svg {
+        transition-duration: 0.01ms;
+    }
+}

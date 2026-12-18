@@ -1,0 +1,87 @@
+﻿@page "/motorbike/home"
+
+<PageTitle>Taller · Motos</PageTitle>
+
+@*
+    Diseño estático: los datos de la tabla son de ejemplo.
+    Los botones aún no tienen lógica (sin @onclick ni servicios).
+*@
+
+<div class="motos">
+
+    <a class="motos__volver" href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        Inicio
+    </a>
+
+    @* ===== Cabecera del módulo ===== *@
+    <header class="motos__cabecera">
+        <div class="motos__encabezado">
+            <h1 class="motos__titulo">Motos</h1>
+            <p class="motos__resumen">5 motos registradas en el taller</p>
+        </div>
+
+        <button type="button" class="boton boton--principal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            Nueva moto
+        </button>
+    </header>
+
+    @* ===== Listado ===== *@
+    <section class="listado" aria-label="Listado de motos">
+        <table class="tabla">
+            <caption class="visually-hidden">Motos registradas con su servicio y estado</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">Placa</th>
+                    <th scope="col">Marca</th>
+                    <th scope="col">Modelo</th>
+                    <th scope="col">Servicio</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col" class="tabla__acciones-col">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+              
+                <tr>
+                    <td data-label="Placa"><span class="placa">RTU 78B</span></td>
+                    <td data-label="Marca">Suzuki</td>
+                    <td data-label="Modelo">Gixxer 150</td>
+                    <td data-label="Servicio">Kit de arrastre</td>
+                    <td data-label="Estado"><span class="estado estado--listo">Listo para entrega</span></td>
+                    <td class="tabla__acciones">
+                        <button type="button" class="boton boton--editar" aria-label="Editar moto RTU 78B">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
+                            Editar
+                        </button>
+                        <button type="button" class="boton boton--eliminar" aria-label="Eliminar moto RTU 78B">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5" /></svg>
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-label="Placa"><span class="placa">PQR 56J</span></td>
+                    <td data-label="Marca">Honda</td>
+                    <td data-label="Modelo">XR 150L</td>
+                    <td data-label="Servicio">Cambio de llantas</td>
+                    <td data-label="Estado"><span class="estado estado--entregada">Entregada</span></td>
+                    <td class="tabla__acciones">
+                        <button type="button" class="boton boton--editar" aria-label="Editar moto PQR 56J">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
+                            Editar
+                        </button>
+                        <button type="button" class="boton boton--eliminar" aria-label="Eliminar moto PQR 56J">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5" /></svg>
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>
