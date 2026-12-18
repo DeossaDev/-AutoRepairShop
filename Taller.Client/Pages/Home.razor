@@ -1,8 +1,122 @@
 ﻿@page "/"
 
-<PageTitle>Taller</PageTitle>
 
-<section class="mb-5">
-    <h1 class="display-5 fw-bold mb-3">Taller</h1>
-    <p class="lead text-secondary mb-0">Pantalla de inicio. Aquí irán las acciones principales de la app.</p>
-</section>
+<PageTitle>Taller · Inicio</PageTitle>
+
+<div class="inicio">
+
+    <div class="inicio__intro">
+        <h1 class="inicio__titulo"><span data-saludo>Hola</span>, ¿qué vamos a atender?</h1>
+        <time class="inicio__fecha" data-fecha></time>
+    </div>
+
+    <section class="modulos" aria-label="Módulos del taller">
+
+        @* ===== MÓDULO: CARROS ===== *@
+        <article class="modulo modulo--carros" data-atajo="c">
+            <span class="modulo__luz" aria-hidden="true"></span>
+
+            <svg class="modulo__flecha" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+
+            <h2 class="modulo__titulo">
+                <a class="modulo__enlace" href="carros">Carros</a>
+            </h2>
+            <p class="modulo__texto">Ingresos, órdenes de trabajo e historial de cada automóvil.</p>
+
+            <div class="escena" aria-hidden="true">
+                <svg class="vehiculo" viewBox="0 0 520 190" focusable="false">
+                    <g class="vehiculo__marco">
+                        <path d="M24 150V128Q24 114 40 112L84 106 120 74Q134 58 164 58H300Q330 58 350 82L384 106 458 114Q496 120 496 142V150H438A44 44 0 0 0 350 150H174A44 44 0 0 0 86 150Z" />
+                        <path d="M126 100 142 72Q150 64 166 64H224V100Z" />
+                        <path d="M236 100V64H298Q318 64 330 82L350 100Z" />
+                        <path d="M230 106V142M246 116H268M468 122H488M26 122H38" />
+                    </g>
+                    <g class="rueda">
+                        <circle cx="130" cy="150" r="34" />
+                        <circle cx="130" cy="150" r="11" />
+                        <path d="M130 139V118" transform="rotate(0 130 150)" />
+                        <path d="M130 139V118" transform="rotate(72 130 150)" />
+                        <path d="M130 139V118" transform="rotate(144 130 150)" />
+                        <path d="M130 139V118" transform="rotate(216 130 150)" />
+                        <path d="M130 139V118" transform="rotate(288 130 150)" />
+                    </g>
+                    <g class="rueda">
+                        <circle cx="394" cy="150" r="34" />
+                        <circle cx="394" cy="150" r="11" />
+                        <path d="M394 139V118" transform="rotate(0 394 150)" />
+                        <path d="M394 139V118" transform="rotate(72 394 150)" />
+                        <path d="M394 139V118" transform="rotate(144 394 150)" />
+                        <path d="M394 139V118" transform="rotate(216 394 150)" />
+                        <path d="M394 139V118" transform="rotate(288 394 150)" />
+                    </g>
+                </svg>
+                <span class="ruta"></span>
+            </div>
+
+            <div class="modulo__pie">
+                <a class="boton" href="carros/nuevo">Nuevo ingreso</a>
+                <span class="modulo__atajo"><kbd>C</kbd> para abrir</span>
+            </div>
+        </article>
+
+        @* ===== MÓDULO: MOTOS ===== *@
+        <article class="modulo modulo--motos" data-atajo="m">
+            <span class="modulo__luz" aria-hidden="true"></span>
+
+            <svg class="modulo__flecha" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+
+            <h2 class="modulo__titulo">
+                <a class="modulo__enlace" href="/motorbike/home">Motos</a>
+            </h2>
+            <p class="modulo__texto">Ingresos, órdenes de trabajo e historial de cada motocicleta.</p>
+
+            <div class="escena" aria-hidden="true">
+                <svg class="vehiculo" viewBox="0 0 520 190" focusable="false">
+                    <g class="vehiculo__marco">
+                        <path d="M118 150 228 142" />
+                        <path d="M214 114H290L300 144 252 160 218 152Z" />
+                        <path d="M292 92Q308 70 342 74L364 84Q330 96 296 98Z" />
+                        <path d="M134 94Q172 84 210 90L296 98M134 94Q120 98 114 106" />
+                        <path d="M158 100 216 116M194 98 150 142" />
+                        <path d="M366 84 410 148M376 80 418 144" />
+                        <path d="M370 80 358 66 340 64" />
+                        <path d="M382 74Q398 72 402 86Q392 94 380 90Z" />
+                        <path d="M388 122Q412 108 438 124" />
+                        <path d="M252 158Q176 178 92 160" />
+                    </g>
+                    <g class="rueda">
+                        <circle cx="118" cy="150" r="36" />
+                        <circle cx="118" cy="150" r="10" />
+                        <path d="M118 140V116" transform="rotate(0 118 150)" />
+                        <path d="M118 140V116" transform="rotate(72 118 150)" />
+                        <path d="M118 140V116" transform="rotate(144 118 150)" />
+                        <path d="M118 140V116" transform="rotate(216 118 150)" />
+                        <path d="M118 140V116" transform="rotate(288 118 150)" />
+                    </g>
+                    <g class="rueda">
+                        <circle cx="412" cy="150" r="36" />
+                        <circle cx="412" cy="150" r="10" />
+                        <path d="M412 140V116" transform="rotate(0 412 150)" />
+                        <path d="M412 140V116" transform="rotate(72 412 150)" />
+                        <path d="M412 140V116" transform="rotate(144 412 150)" />
+                        <path d="M412 140V116" transform="rotate(216 412 150)" />
+                        <path d="M412 140V116" transform="rotate(288 412 150)" />
+                    </g>
+                </svg>
+                <span class="ruta"></span>
+            </div>
+
+            <div class="modulo__pie">
+                <AppButton Text="Ver Motos"
+                           Variant="primary"
+                           OnClick= "GoToHomeMotorBike" />
+                <span class="modulo__atajo"><kbd>M</kbd> para abrir</span>
+            </div>
+        </article>
+
+    </section>
+</div>

@@ -1,4 +1,4 @@
-﻿<Solution>
+<Solution>
   <Project Path="Taller.Application/Taller.Application.csproj" />
   <Project Path="Taller.Client/Taller.Client.csproj" />
   <Project Path="Taller.Domain/Taller.Domain.csproj" />

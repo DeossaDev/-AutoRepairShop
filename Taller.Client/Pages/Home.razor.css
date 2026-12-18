@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Home.razor.css  ·  Estilos con alcance (solo afectan a Home.razor)
+   Modo: herramienta de trabajo. Dos módulos, dos campos de color.
+   ========================================================================== */
+
+.inicio {
+    --salida: cubic-bezier(0.23, 1, 0.32, 1);
+    --tinta: oklch(0.22 0.025 255);
+    --tinta-suave: oklch(0.42 0.02 255);
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: clamp(30rem, calc(100dvh - 11.5rem), 54rem);
+}
+
+/* ---------- Encabezado de la pantalla ---------- */
+
+.inicio__intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+}
+
+.inicio__titulo {
+    margin: 0;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.1;
+    color: var(--tinta);
+    text-wrap: balance;
+}
+
+/* Blazor enfoca el h1 al navegar (FocusOnNavigate): sin anillo, no es un control */
+.inicio__titulo:focus {
+    outline: none;
+}
+
+.inicio__fecha {
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--tinta-suave);
+    min-height: 1.4em;
+}
+
+/* Solo la primera letra en mayúscula: "Jueves 17 de diciembre" */
+.inicio__fecha::first-letter {
+    text-transform: uppercase;
+}
+
+/* ---------- Rejilla de módulos ---------- */
+
+.modulos {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .modulos {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+}
+
+/* ---------- Módulo ---------- */
+
+.modulo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 26rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: 1rem;
+    background: var(--campo);
+    color: var(--texto);
+    transition: transform 200ms var(--salida);
+    animation: modulo-entra 520ms var(--salida) both;
+}
+
+.modulo:nth-child(2) {
+    animation-delay: 70ms;
+}
+
+/* Cada módulo es un campo de color propio */
+.modulo--carros {
+    --campo: oklch(0.42 0.14 250);
+    --texto: oklch(0.97 0.012 250);
+    --texto-suave: oklch(0.88 0.04 250);
+    --trazo: oklch(0.95 0.03 250);
+    --boton-fondo: oklch(0.97 0.012 250);
+    --boton-texto: oklch(0.3 0.1 250);
+    --luz: oklch(0.8 0.12 250 / 0.28);
+}
+
+.modulo--motos {
+    --campo: oklch(0.76 0.165 62);
+    --texto: oklch(0.2 0.03 55);
+    --texto-suave: oklch(0.27 0.05 55);
+    --trazo: oklch(0.22 0.03 55);
+    --boton-fondo: oklch(0.2 0.03 55);
+    --boton-texto: oklch(0.97 0.02 70);
+    --luz: oklch(0.95 0.1 85 / 0.5);
+}
+
+/* ---------- Título y texto ---------- */
+
+.modulo__titulo {
+    margin: 0;
+    margin-top: auto;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(3.75rem, 11vw, 6rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+/* El enlace cubre toda la tarjeta: un solo objetivo grande para el clic */
+.modulo__enlace {
+    color: inherit;
+    text-decoration: none;
+}
+
+.modulo__enlace::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.modulo__enlace:focus-visible {
+    outline: none;
+}
+
+.modulo:has(.modulo__enlace:focus-visible) {
+    outline: 3px solid var(--tinta);
+    outline-offset: 4px;
+}
+
+.modulo__texto {
+    max-width: 30ch;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    color: var(--texto-suave);
+}
+
+.modulo__flecha {
+    position: absolute;
+    top: clamp(1.25rem, 3vw, 2.25rem);
+    right: clamp(1.25rem, 3vw, 2.25rem);
+    width: 3rem;
+    height: 3rem;
+    padding: 0.75rem;
+    border: 1.5px solid var(--trazo);
+    border-radius: 50%;
+    fill: none;
+    stroke: var(--trazo);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 240ms var(--salida), background-color 160ms ease, stroke 160ms ease;
+}
+
+/* ---------- Escena: vehículo + carretera ---------- */
+
+.escena {
+    position: relative;
+    margin-block: 0.5rem 0.25rem;
+}
+
+.vehiculo {
+    display: block;
+    width: min(100%, 34rem);
+    margin-inline: auto;
+    fill: none;
+    stroke: var(--trazo);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+    transition: transform 520ms var(--salida);
+}
+
+.vehiculo * {
+    vector-effect: non-scaling-stroke;
+}
+
+.rueda {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 420ms var(--salida);
+}
+
+/* Línea discontinua de la carretera; se desplaza exactamente un periodo (48px) */
+.ruta {
+    display: block;
+    height: 3px;
+    width: calc(100% + 48px);
+    margin-top: 0.2rem;
+    background: repeating-linear-gradient(90deg, var(--trazo) 0 24px, transparent 24px 48px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    animation: ruta-avanza 640ms linear infinite paused;
+}
+
+/* ---------- Pie del módulo ---------- */
+
+.modulo__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+}
+
+.boton {
+    position: relative;
+    z-index: 2; /* por encima del enlace que cubre la tarjeta */
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 0.625rem;
+    background: var(--boton-fondo);
+    color: var(--boton-texto);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: transform 160ms var(--salida), opacity 160ms ease;
+}
+
+.boton:active {
+    transform: scale(0.97);
+}
+
+.boton:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+}
+
+.modulo__atajo {
+    font-size: 0.875rem;
+    color: var(--texto-suave);
+}
+
+.modulo__atajo kbd {
+    display: inline-block;
+    min-width: 1.75rem;
+    padding: 0.125rem 0.5rem;
+    margin-right: 0.25rem;
+    border: 1.5px solid var(--trazo);
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ---------- Luz de taller que sigue al puntero (la mueve el JS) ---------- */
+
+.modulo__luz {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 30rem;
+    height: 30rem;
+    margin: -15rem 0 0 -15rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--luz), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms ease;
+    will-change: transform;
+}
+
+/* ---------- Estados: solo con puntero real (no en táctil) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+    .modulo:hover .modulo__luz {
+        opacity: 1;
+    }
+
+    .modulo:hover .modulo__flecha {
+        transform: translate(3px, -3px);
+        background: var(--trazo);
+        stroke: var(--campo);
+    }
+
+    .modulo:hover .vehiculo {
+        transform: translateX(14px);
+    }
+
+    .modulo:hover .rueda {
+        transform: rotate(540deg);
+        transition-duration: 1100ms;
+    }
+
+    .modulo:hover .ruta {
+        animation-play-state: running;
+    }
+
+    .boton:hover {
+        opacity: 0.9;
+    }
+}
+
+.modulo:active {
+    transform: scale(0.992);
+}
+
+/* El foco por teclado se comporta como el hover */
+.modulo:has(.modulo__enlace:focus-visible) .vehiculo {
+    transform: translateX(14px);
+}
+
+.modulo:has(.modulo__enlace:focus-visible) .ruta {
+    animation-play-state: running;
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes modulo-entra {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+@keyframes ruta-avanza {
+    to {
+        transform: translateX(-48px);
+    }
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+
+@media (max-width: 767.98px) {
+    .inicio__titulo {
+        font-size: 1.75rem;
+    }
+
+    .modulo {
+        min-height: 22rem;
+    }
+
+    .modulo__atajo {
+        display: none; /* sin teclado físico no sirve */
+    }
+}
+
+/* ---------- Movimiento reducido: todo en reposo, nada queda oculto ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .modulo,
+    .modulo__flecha,
+    .vehiculo,
+    .rueda,
+    .boton {
+        animation: none;
+        transition-duration: 0.01ms;
+    }
+
+    .ruta {
+        animation: none;
+    }
+
+    .modulo:hover .vehiculo,
+    .modulo:hover .rueda,
+    .modulo:has(.modulo__enlace:focus-visible) .vehiculo {
+        transform: none;
+    }
+}
